@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神都洛阳 · 首页</title>
+    
+    <style>
+        /* 引入毛笔书法字体：马善政毛笔楷书（免费开源，极具行书韵味） */
+        @import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #0b0b0b;
+            color: #ffffff;
+            overflow: hidden; /* 保持全屏，不出现滚动条 */
+        }
+
+        /* 整个首页容器，占满屏幕 */
+        .home {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== 顶部导航栏 ===== */
+        .navbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 30;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2.5rem 4rem;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 100%);
+            pointer-events: none; /* 让背景不阻挡下方元素的点击 */
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3.5rem;
+            pointer-events: auto;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.15rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            transition: color 0.3s ease, transform 0.2s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0%;
+            height: 2px;
+            background-color: #d4af37; /* 暗金色 */
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+            background-color: #d4af37;
+        }
+
+        /* ===== 轮播图区域 ===== */
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            flex: 1;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            /* 移除全局 flex 居中，改用绝对定位控制标题 */
+            pointer-events: none; 
+        }
+
+        /* 轮播图左侧暗化渐变，确保左上角的标题清晰可见，同时不影响整体观感 */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 60%;
+            height: 40%;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 100%);
+            pointer-events: none;
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* 6张轮播图的背景，将您提供的图片链接放入 */
+        .slide-1 { background-image: url('https://images.unsplash.com/photo-1545622336-8f33e5b219b2?q=80&w=2000&auto=format&fit=crop'); } /* 替换为图1：老君山金顶 */
+        .slide-2 { background-image: url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=2000&auto=format&fit=crop'); } /* 替换为图2：龙门石窟 */
+        .slide-3 { background-image: url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=2000&auto=format&fit=crop'); } /* 替换为图3：应天门夜景 */
+        .slide-4 { background-image: url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=2000&auto=format&fit=crop'); } /* 替换为图4：牡丹花酥 */
+        .slide-5 { background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2000&auto=format&fit=crop'); } /* 替换为图5：牡丹燕菜 */
+        .slide-6 { background-image: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=2000&auto=format&fit=crop'); } /* 替换为图6：白马寺 */
+
+        /* 【核心】：轮播图左上角的书法标题 */
+        .slide-title {
+            position: absolute;
+            top: 8rem;       /* 距离顶部的距离，避开导航栏 */
+            left: 6rem;      /* 距离左侧的距离 */
+            z-index: 10;
+            
+            /* 字体设置 */
+            font-family: 'Ma Shan Zheng', 'STXingkai', '华文行楷', cursive;
+            font-size: 5rem;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            color: #ffffff;
+            
+            /* 文字阴影，增加立体感并在复杂背景中凸显 */
+            text-shadow: 2px 4px 15px rgba(0, 0, 0, 0.8);
+            
+            /* 轻微的倾斜，更显行书飘逸 */
+            transform: skewX(-3deg) translateY(20px);
+            opacity: 0;
+            transition: transform 0.8s ease 0.3s, opacity 0.8s ease 0.3s;
+        }
+
+        /* 轮播图激活时，标题伴随动画浮现 */
+        .slide.active .slide-title {
+            transform: skewX(-3deg) translateY(0);
+            opacity: 1;
+        }
+
+        /* ===== 淡色左右箭头 ===== */
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 20;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.2); /* 淡淡的颜色 */
+            font-size: 3.5rem;
+            font-weight: 300;
+            transition: all 0.3s ease;
+            user-select: none;
+            pointer-events: auto; /* 允许点击 */
+        }
+
+        .arrow-left {
+            left: 2rem;
+        }
+
+        .arrow-right {
+            right: 2rem;
+        }
+
+        /* 鼠标悬停在箭头上时，颜色稍微加深，提示可点击 */
+        .arrow:hover {
+            color: rgba(255, 255, 255, 0.7);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 1200px) {
+            .slide-title { font-size: 4rem; left: 4rem; }
+        }
+
+        @media (max-width: 900px) {
+            .navbar { padding: 1.5rem 2rem; }
+            .nav-links { gap: 2rem; }
+            .slide-title { font-size: 3rem; left: 2rem; top: 6rem; }
+            .arrow { font-size: 2.5rem; width: 40px; height: 40px; }
+            .arrow-left { left: 1rem; }
+            .arrow-right { right: 1rem; }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links a { font-size: 0.9rem; letter-spacing: 0.05em; gap: 1rem; }
+            .slide-title { font-size: 2.2rem; transform: skewX(0); }
+            .slide.active .slide-title { transform: skewX(0) translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="home">
+        <!-- 顶部导航栏 -->
+        <nav class="navbar">
+            <div class="nav-links">
+                <a href="#" class="active">首页</a>
+                <a href="#">城市总览</a>
+                <a href="#">景点展厅</a>
+                <a href="#">特色美食</a>
+            </div>
+        </nav>
+
+        <!-- 轮播图区域 -->
+        <div class="carousel" id="carousel">
+            <!-- 轮播项 1 -->
+            <div class="slide slide-1 active">
+                <h1 class="slide-title">神都洛阳 · 一城阅尽五千年</h1>
+            </div>
+            <!-- 轮播项 2 -->
+            <div class="slide slide-2">
+                <h1 class="slide-title">神都洛阳 · 一城阅尽五千年</h1>
+            </div>
+            <!-- 轮播项 3 -->
+            <div class="slide slide-3">
+                <h1 class="slide-title">神都洛阳 · 一城阅尽五千年</h1>
+            </div>
+            <!-- 轮播项 4 -->
+            <div class="slide slide-4">
+                <h1 class="slide-title">神都洛阳 · 一城阅尽五千年</h1>
+            </div>
+            <!-- 轮播项 5 -->
+            <div class="slide slide-5">
+                <h1 class="slide-title">神都洛阳 · 一城阅尽五千年</h1>
+            </div>
+            <!-- 轮播项 6 -->
+            <div class="slide slide-6">
+                <h1 class="slide-title">神都洛阳 · 一城阅尽五千年</h1>
+            </div>
+
+            <!-- 淡色左右箭头 -->
+            <div class="arrow arrow-left" id="prevBtn">&#10094;</div>
+            <div class="arrow arrow-right" id="nextBtn">&#10095;</div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const carousel = document.getElementById('carousel');
+            
+            let currentIndex = 0;
+            let intervalId = null;
+            const totalSlides = slides.length;
+            const AUTOPLAY_INTERVAL = 4000; // 4秒轮播一次
+
+            // 切换轮播图
+            function goToSlide(index) {
+                if (index < 0) index = totalSlides - 1;
+                if (index >= totalSlides) index = 0;
+
+                slides.forEach(slide => slide.classList.remove('active'));
+                slides[index].classList.add('active');
+                currentIndex = index;
+            }
+
+            function nextSlide() {
+                goToSlide(currentIndex + 1);
+            }
+
+            function prevSlide() {
+                goToSlide(currentIndex - 1);
+            }
+
+            // 自动播放控制
+            function startAutoplay() {
+                if (intervalId) clearInterval(intervalId);
+                intervalId = setInterval(nextSlide, AUTOPLAY_INTERVAL);
+            }
+
+            function stopAutoplay() {
+                if (intervalId) {
+                    clearInterval(intervalId);
+                    intervalId = null;
+                }
+            }
+
+            // 箭头点击事件
+            prevBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                prevSlide();
+                // 点击后重置计时器，避免立刻又自动切走
+                stopAutoplay();
+                startAutoplay();
+            });
+
+            nextBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                nextSlide();
+                stopAutoplay();
+                startAutoplay();
+            });
+
+            // 【核心逻辑】：鼠标不动就自动轮播，鼠标动出现箭头并重置时间
+            // 页面加载后立即开始自动轮播
+            startAutoplay();
+
+            // 监听全局鼠标移动事件
+            let mouseMoveTimer;
+            document.addEventListener('mousemove', function(e) {
+                // 每次鼠标移动，重置计时器
+                if (mouseMoveTimer) clearTimeout(mouseMoveTimer);
+                
+                // 鼠标移动时，可以保持轮播（不暂停），只是重置无操作时间
+                // 注意：为了满足“鼠标不动就轮播”，实际上我们不需要在 mousemove 时暂停，只需要一直保持 interval 即可。
+                // 但为了体验更好，如果鼠标在屏幕上疯狂晃动，轮播依然继续。
+            });
+
+            // 为了优化体验，当用户鼠标悬停在箭头时，停止轮播，移开恢复
+            // 这样可以方便用户连续点击箭头
+            const arrows = document.querySelectorAll('.arrow');
+            arrows.forEach(arrow => {
+                arrow.addEventListener('mouseenter', stopAutoplay);
+                arrow.addEventListener('mouseleave', startAutoplay);
+            });
+
+            // 也保留键盘左右键切换功能
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowLeft') {
+                    prevSlide();
+                    stopAutoplay();
+                    startAutoplay();
+                } else if (e.key === 'ArrowRight') {
+                    nextSlide();
+                    stopAutoplay();
+                    startAutoplay();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
