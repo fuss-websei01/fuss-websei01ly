@@ -224,12 +224,200 @@
             .slide-title { font-size: 2.2rem; transform: skewX(0); }
             .slide.active .slide-title { transform: skewX(0) translateY(0); }
         }
+       /* ================= 城市总览板块专属 CSS ================= */
+.overview-page {
+    position: fixed; /* 固定定位，铺满全屏 */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #f4f1ea;
+    overflow-y: auto; /* 允许纵向滚动，防止内容过多看不了 */
+    overflow-x: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 100px; /* 给顶部导航栏留出空间 */
+    padding-bottom: 50px;
+}
+
+/* 激活时显示 */
+.overview-page.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 全屏牡丹花背景图 */
+.peony-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('https://images.unsplash.com/photo-1563241527-3004b7be0ffd?q=80&w=2000&auto=format&fit=crop'); /* 替换为你的牡丹图链接 */
+    background-size: cover;
+    background-position: center;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* 地图容器 (占屏幕1/3，居中) */
+.map-container {
+    position: relative;
+    width: 40vw;
+    max-width: 600px;
+    height: 40vh;
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,0.15));
+}
+
+.map-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* 保证地图比例不失真 */
+}
+
+/* 洛阳市标注 (小牡丹花) */
+.luoyang-marker {
+    position: absolute;
+    top: 40%; /* 根据你的地图比例微调 */
+    left: 28%; /* 根据你的地图比例微调 */
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.luoyang-marker:hover {
+    transform: scale(1.2);
+}
+
+.peony-icon {
+    font-size: 2.5rem;
+    animation: pulse 2s infinite;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.marker-text {
+    background: rgba(164, 45, 73, 0.9);
+    color: #fff;
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-top: 5px;
+    white-space: nowrap;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* 提示文字 */
+.click-hint {
+    margin-top: 1rem;
+    color: #a42d49;
+    font-size: 1.1rem;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+/* 三个展开的小板块 */
+.sub-sections {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.sub-sections.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.section-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 2rem;
+    flex: 1;
+    min-width: 320px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.section-card h3 {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 2.2rem;
+    color: #a42d49;
+    text-align: center;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #d4af37;
+    padding-bottom: 0.5rem;
+}
+
+.section-card p {
+    color: #333;
+    line-height: 1.8;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    text-indent: 2em;
+    text-align: justify;
+}
+
+.card-images {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: auto; /* 让图片推到底部 */
+}
+
+.card-images img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.card-images img:hover {
+    transform: scale(1.03);
+}
+
+@media (max-width: 900px) {
+    .map-container { width: 80vw; height: 40vh; }
+    .sub-sections { flex-direction: column; align-items: center; }
+    .section-card { width: 90%; }
+} 
     </style>
 </head>
 <body>
-    <div class="home">
-        <!-- 顶部导航栏 -->
-        <nav class="navbar">
+  <nav class="navbar" id="globalNav" style="position: fixed;">
             <div class="nav-links">
                 <a href="#" class="active">首页</a>
                 <a href="#">城市总览</a>
@@ -237,7 +425,8 @@
                 <a href="#">特色美食</a>
             </div>
         </nav>
-
+ <div class="home" id="homePage">  
+        <!-- 顶部导航栏 -->
         <!-- 轮播图区域 -->
         <div class="carousel" id="carousel">
             <!-- 轮播项 1 -->
@@ -270,6 +459,63 @@
             <div class="arrow arrow-right" id="nextBtn">&#10095;</div>
         </div>
     </div>
+    <!-- ================= 城市总览板块 ================= -->
+<div class="overview-page" id="overviewPage">
+    <!-- 牡丹花背景图 -->
+    <div class="peony-bg"></div>
+
+    <!-- 河南省地图 (居中占1/3) -->
+    <div class="map-container">
+        <!-- 替换为你真实的河南地图路径 -->
+        < img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1000&auto=format&fit=crop" alt="河南地图">
+        
+        <!-- 洛阳市标注 -->
+        <div class="luoyang-marker" id="luoyangMarker">
+            <div class="peony-icon">🌸</div>
+            <div class="marker-text">洛阳市</div>
+        </div>
+    </div>
+
+    <!-- 提示文字 -->
+    <div class="click-hint" id="clickHint">👇 点击地图上的【洛阳市】查看详情</div>
+
+    <!-- 三个详细的子板块 -->
+    <div class="sub-sections" id="subSections">
+        <!-- 板块 1：千年历史 -->
+        <div class="section-card">
+            <h3>千年历史</h3>
+            <p>洛阳坐落于伊洛盆地，山河环抱，自古便有“河山拱戴，形势甲于天下”的说法。<br>早在五千多年前，先民就在这里定居繁衍。夏代二里头遗址，被视作最早的王朝都城；西周营建洛邑，作为东都，控制中原。<br>东汉定都洛阳，这里成为全国政治、文化中心，太学、白马寺在此诞生，白马寺是中国第一古刹。<br>北魏孝文帝迁都洛阳，推行汉化，龙门石窟开始开凿。<br>隋唐时期洛阳号为神都，武则天在此理政，万国来朝；隋唐大运河以洛阳为中心，连通南北，漕运繁华。<br>宋代以后都城东移，但洛阳依旧是中原文化重镇。<br>这里出土过大量国宝，二里头青铜器、唐三彩，见证了一代代王朝兴衰。河洛文化，是中华文化重要根脉。</p >
+            <div class="card-images">
+                <!-- 替换为你的3张图片 -->
+                < img src="https://images.unsplash.com/photo-1545622336-8f33e5b219b2?q=80&w=400&auto=format&fit=crop" alt="历史1">
+                < img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=400&auto=format&fit=crop" alt="历史2">
+                < img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=400&auto=format&fit=crop" alt="历史3">
+            </div>
+        </div>
+        
+        <!-- 板块 2：民风民俗 -->
+        <div class="section-card">
+            <h3>民风民俗</h3>
+            <p>河洛沃土孕育了洛阳浓郁质朴的民俗风情。春节庙会与社火表演是老城年味的核心，东关双龙、大里王狮舞、曹屯排鼓轮番上演，街巷喧腾，万人围观。<br>众多指尖非遗在此传承：唐三彩烧制、剪纸、糖画、面塑，匠人以巧手延续古老技艺。<br>洛阳人饮食风俗独特，水席是节庆宴席的重头戏，日常离不开各式热汤，一碗牛肉汤、一碗浆面条，藏着属于古都寻常百姓的生活仪式感。</p >
+            <div class="card-images">
+                < img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=400&auto=format&fit=crop" alt="民俗1">
+                < img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=400&auto=format&fit=crop" alt="民俗2">
+                < img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=400&auto=format&fit=crop" alt="民俗3">
+            </div>
+        </div>
+        
+        <!-- 板块 3：一城芳华 -->
+        <div class="section-card">
+            <h3>一城芳华</h3>
+            <p>洛阳素有“千年帝都，牡丹花城”的美誉。自古便有洛阳地脉花最宜，牡丹尤为天下奇的盛赞。<br>牡丹栽培始于隋、鼎盛于唐、扬名于宋，历经千年风华，稳居“花中之王”。<br>牡丹雍容华贵、国色天香，花色繁多、气韵端庄，象征富贵吉祥、盛世繁荣。<br>每至春日，满城繁花次第绽放，街巷园林皆是锦绣春色。一城牡丹，半部洛城春色，是洛阳最独特、最动人的城市名片。</p >
+            <div class="card-images">
+                < img src="https://images.unsplash.com/photo-1490750967868-88cb4ecb07a4?q=80&w=400&auto=format&fit=crop" alt="牡丹1">
+                < img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=400&auto=format&fit=crop" alt="牡丹2">
+                < img src="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?q=80&w=400&auto=format&fit=crop" alt="牡丹3">
+            </div>
+        </div>
+    </div>
+</div>
 
     <script>
         (function() {
@@ -366,6 +612,64 @@
                 }
             });
         })();
+        // ================= 全局导航与城市总览交互 =================
+
+// 获取导航元素
+const navHome = document.getElementById('nav-home');
+const navOverview = document.getElementById('nav-overview');
+const homePage = document.querySelector('.home'); // 你原先的首页容器
+const overviewPage = document.getElementById('overviewPage');
+
+// 点击“首页”
+navHome.addEventListener('click', function(e) {
+    e.preventDefault();
+    // 重置导航栏高亮
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    this.classList.add('active');
+    
+    // 显示首页，隐藏城市总览
+    homePage.style.display = 'flex'; 
+    overviewPage.classList.remove('active');
+});
+
+// 点击“城市总览”
+navOverview.addEventListener('click', function(e) {
+    e.preventDefault();
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    this.classList.add('active');
+    
+    // 隐藏首页，显示城市总览
+    homePage.style.display = 'none'; 
+    overviewPage.classList.add('active');
+});
+
+// ================= 点击洛阳市展开三个板块 =================
+const luoyangMarker = document.getElementById('luoyangMarker');
+const subSections = document.getElementById('subSections');
+const clickHint = document.getElementById('clickHint');
+let isExpanded = false; // 状态控制
+
+luoyangMarker.addEventListener('click', function() {
+    if (!isExpanded) {
+        // 展开
+        subSections.classList.add('show');
+        clickHint.style.display = 'none';
+        isExpanded = true;
+        
+        // 展开后平滑滚动一点点，让用户体验更好
+        setTimeout(() => {
+            overviewPage.scrollTo({
+                top: 250,
+                behavior: 'smooth'
+            });
+        }, 300);
+    } else {
+        // 收起
+        subSections.classList.remove('show');
+        clickHint.style.display = 'block';
+        isExpanded = false;
+    }
+});
     </script>
 </body>
 </html>
