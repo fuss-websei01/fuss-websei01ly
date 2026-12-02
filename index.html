@@ -38,13 +38,15 @@
         }
         .page-container.active { display: flex; }
 
-        /* 全局暗色花纹背景 (图1) */
+        /* 👇 修复后的淡淡的牡丹花背景，去掉了死黑遮罩，保留了淡淡的国风质感 👇 */
         .global-bg {
             position: absolute; top: 0; left: 0; width: 100vw; height: 100vh;
-            /* 使用你提供的第一张图作为背景，并叠加了 85% 的黑色遮罩让它变淡 */
-            background-image: linear-gradient(rgba(10, 10, 10, 0.6), rgba(10, 10, 10, 0.6)), url('bjt.jpg'); 
-            background-size: cover; background-position: center;
-            pointer-events: none; z-index: -1;
+            /* 换用了加载极快的图库，透明遮罩只有 0.5，牡丹花清晰可见 */
+            background-image: linear-gradient(rgba(20, 20, 20, 0.55), rgba(20, 20, 20, 0.55)), url('https://images.pexels.com/photos/2439867/pexels-photo-2439867.jpeg?auto=compress&cs=tinysrgb&w=1920'); 
+            background-size: cover; 
+            background-position: center;
+            pointer-events: none; 
+            z-index: -1;
         }
 
         /* ================= 1. 首页轮播 ================= */
@@ -93,7 +95,7 @@
         }
         .section-title {
             font-family: 'Ma Shan Zheng', cursive; font-size: 3.5rem; color: #d4af37;
-            margin-bottom: 2rem; letter-spacing: 0.1em;
+            margin-bottom: 2rem; letter-spacing: 0.1em; text-shadow: 0 2px 10px rgba(0,0,0,0.5);
         }
         .map-container {
             position: relative; width: 40vw; max-width: 600px; height: 40vh;
@@ -112,7 +114,7 @@
         }
         @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 
-        .click-hint { margin-top: 1rem; color: #d4af37; font-size: 1.1rem; animation: blink 1.5s infinite; }
+        .click-hint { margin-top: 1rem; color: #d4af37; font-size: 1.1rem; animation: blink 1.5s infinite; font-weight: bold; }
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 
         .sub-sections {
@@ -122,7 +124,7 @@
         }
         .sub-sections.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
         .section-card {
-            background: rgba(20, 20, 20, 0.8); backdrop-filter: blur(10px); border: 1px solid rgba(212,175,55,0.2);
+            background: rgba(20, 20, 20, 0.85); backdrop-filter: blur(10px); border: 1px solid rgba(212,175,55,0.2);
             border-radius: 16px; padding: 2rem; flex: 1; min-width: 300px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: flex; flex-direction: column;
         }
@@ -130,12 +132,12 @@
             font-family: 'Ma Shan Zheng', cursive; font-size: 2.2rem; color: #d4af37;
             text-align: center; margin-bottom: 1rem; border-bottom: 1px solid rgba(212,175,55,0.3); padding-bottom: 0.5rem;
         }
-        .section-card p { color: #ccc; line-height: 1.8; font-size: 0.95rem; margin-bottom: 1.5rem; text-indent: 2em; text-align: justify; }
+        .section-card p { color: #ddd; line-height: 1.8; font-size: 0.95rem; margin-bottom: 1.5rem; text-indent: 2em; text-align: justify; }
         .card-images { display: flex; flex-direction: column; gap: 1rem; margin-top: auto; }
         .card-images img { width: 100%; height: 140px; object-fit: cover; border-radius: 8px; transition: transform 0.3s; }
         .card-images img:hover { transform: scale(1.03); }
 
-        /* ================= 3. 景点展厅 (保持3D画廊) ================= */
+        /* ================= 3. 景点展厅 ================= */
         #page-spots { overflow: hidden; align-items: center; justify-content: center; }
         
         .gallery-wrapper {
@@ -149,10 +151,10 @@
         .hotspot-left { left: 0; } .hotspot-right { right: 0; }
         .gallery-hotspot::after {
             content: '❮'; position: absolute; top: 50%; transform: translateY(-50%);
-            font-size: 4rem; color: rgba(255, 255, 255, 0.1); transition: color 0.3s;
+            font-size: 4rem; color: rgba(255, 255, 255, 0.2); transition: color 0.3s;
         }
         .hotspot-left::after { left: 3rem; } .hotspot-right::after { right: 3rem; content: '❯'; }
-        .gallery-hotspot:hover::after { color: rgba(255, 255, 255, 0.6); }
+        .gallery-hotspot:hover::after { color: rgba(255, 255, 255, 0.8); }
 
         .card-deck { position: relative; width: 300px; height: 80vh; transform-style: preserve-3d; }
         
@@ -170,105 +172,77 @@
         .gallery-card.active-card img { filter: brightness(1); }
         .gallery-card:not(.active-card) img { filter: brightness(0.4); }
 
-        /* ================= 4. 特色美食 (水墨晕开 + 3D竖屏突出) ================= */
+        /* ================= 4. 特色美食 (精准左右排版) ================= */
         #page-food {
             overflow: hidden; align-items: center; justify-content: center;
-            transition: all 0.5s ease;
         }
 
-        /* 水墨网格布局 */
         .ink-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2vw;
-            width: 90vw;
-            max-width: 1200px;
-            height: 70vh;
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vw;
+            width: 90vw; max-width: 1200px; height: 70vh;
             transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
         }
-
-        /* 初始状态下水墨晕开的图片样式 */
         .ink-item {
-            position: relative;
-            border-radius: 20px;
-            overflow: hidden;
-            cursor: pointer;
-            /* 模拟水墨边缘的模糊与融合 */
-            box-shadow: 0 0 30px rgba(255,255,255,0.05);
-            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-            background: #000;
+            position: relative; border-radius: 20px; overflow: hidden;
+            cursor: pointer; box-shadow: 0 0 30px rgba(255,255,255,0.05);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); background: #000;
         }
         .ink-item img {
             width: 100%; height: 100%; object-fit: cover;
-            filter: blur(2px) grayscale(50%) opacity(0.7);
-            transition: all 0.8s ease;
+            filter: blur(2px) grayscale(50%) opacity(0.7); transition: all 0.8s ease;
         }
         .ink-item::after {
             content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.9) 120%);
-            pointer-events: none;
-            transition: opacity 0.5s;
+            pointer-events: none; transition: opacity 0.5s;
         }
-        .ink-item:hover img {
-            filter: blur(0px) grayscale(0%) opacity(1);
-            transform: scale(1.05);
-        }
+        .ink-item:hover img { filter: blur(0px) grayscale(0%) opacity(1); transform: scale(1.05); }
         .ink-item:hover::after { opacity: 0.5; }
 
-        /* 点击后：展开状态 */
         .ink-grid.expanded .ink-item {
-            opacity: 0; pointer-events: none;
-            transform: scale(0.8) translateY(50px);
-            filter: blur(10px);
+            opacity: 0; pointer-events: none; transform: scale(0.8) translateY(50px); filter: blur(10px);
         }
 
-        /* 被选中的图片实体（3D 空间展示） */
+        /* 电脑端：图片固定在左侧 */
         .focus-card {
-            position: absolute; top: 50%; left: 50%;
-            width: 320px; height: 568px; /* 9:16 竖屏比例 */
+            position: absolute; top: 50%; left: 30%; /* 靠左 */
+            width: 300px; height: 533px; /* 9:16 竖屏比例 */
             transform: translate(-50%, -50%) rotateY(0deg) scale(0);
-            opacity: 0;
-            border-radius: 16px;
-            overflow: hidden;
+            opacity: 0; border-radius: 16px; overflow: hidden;
             box-shadow: 0 30px 80px rgba(0,0,0,0.9), 0 0 20px rgba(212,175,55,0.3);
             transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-            z-index: 100;
-            pointer-events: none;
-            cursor: pointer;
+            z-index: 100; pointer-events: none; cursor: pointer;
         }
         .focus-card img { width: 100%; height: 100%; object-fit: cover; }
-        
-        /* 出现时的动画：3D旋转出现 */
         .focus-card.active {
             opacity: 1; pointer-events: auto;
             transform: translate(-50%, -50%) rotateY(360deg) scale(1);
         }
         
-        /* 旁边浮现的简介文字 */
+        /* 电脑端：文字固定在右侧 */
         .focus-text {
             position: absolute; top: 50%; right: 10vw;
             transform: translateY(-50%) translateX(50px);
-            width: 350px; color: #fff; opacity: 0;
-            transition: all 0.8s ease 0.4s;
-            pointer-events: none;
+            width: 400px; color: #fff; opacity: 0;
+            transition: all 0.8s ease 0.4s; pointer-events: none;
         }
         .focus-text h3 {
             font-family: 'Ma Shan Zheng', cursive; font-size: 3rem; color: #d4af37;
             margin-bottom: 1rem; border-bottom: 2px solid rgba(212,175,55,0.3); padding-bottom: 0.5rem;
         }
-        .focus-text p { font-size: 1rem; line-height: 1.8; color: #ddd; text-align: justify; }
+        .focus-text p { font-size: 1.05rem; line-height: 1.9; color: #eee; text-align: justify; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
         .focus-text.active { opacity: 1; transform: translateY(-50%) translateX(0); pointer-events: auto; }
 
-        /* 关闭按钮 */
         .close-btn {
-            position: absolute; top: -40px; right: 0;
-            color: #d4af37; font-size: 2rem; cursor: pointer;
-            opacity: 0; transition: opacity 0.5s 0.6s;
+            position: absolute; top: -45px; right: 0;
+            color: #d4af37; font-size: 1.1rem; cursor: pointer; font-weight: bold;
+            opacity: 0; transition: opacity 0.5s 0.6s; background: rgba(0,0,0,0.6); padding: 6px 16px; border-radius: 20px;
+            border: 1px solid rgba(212,175,55,0.5);
         }
         .close-btn.active { opacity: 1; }
-        .close-btn:hover { transform: scale(1.1); }
+        .close-btn:hover { background: #d4af37; color: #000; }
 
-        /* ================= 通用弹窗 (用于景点) ================= */
+        /* ================= 通用弹窗 (景点) ================= */
         .modal {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
             background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px);
@@ -301,13 +275,14 @@
         .official-link a { color: #a42d49; text-decoration: none; font-weight: bold; border-bottom: 1px dashed #a42d49; transition: all 0.3s; padding-bottom: 2px; }
         .official-link a:hover { color: #d4af37; border-bottom-color: #d4af37; }
 
-        /* ================= 响应式适配 ================= */
+        /* ================= 响应式适配 (手机端彻底分开上下) ================= */
         @media (max-width: 1024px) {
             .card-deck { width: 240px; height: 70vh; }
             .gallery-card { width: 210px; height: 60vh; margin-top: -30vh; margin-left: -105px; }
-            .focus-card { width: 260px; height: 460px; }
-            .focus-text { width: 300px; right: 5vw; }
+            .focus-card { left: 30%; width: 260px; height: 460px; }
+            .focus-text { width: 320px; right: 5vw; }
         }
+        
         @media (max-width: 768px) {
             .navbar { padding: 1.5rem 1rem; }
             .nav-links { gap: 1.2rem; }
@@ -318,21 +293,33 @@
             .sub-sections { flex-direction: column; align-items: center; }
             .section-card { width: 90%; }
             
-            /* 移动端景点画廊缩小 */
+            /* 手机端景点画廊 */
             .card-deck { width: 180px; height: 60vh; }
             .gallery-card { width: 160px; height: 50vh; margin-top: -25vh; margin-left: -80px; }
             
-            /* 移动端美食画廊 */
+            /* 手机端美食画廊初始列表 */
             .ink-grid { grid-template-columns: repeat(2, 1fr); height: 60vh; }
-            .focus-card { width: 220px; height: 390px; }
+            
+            /* 【核心修复】手机端美食点击后：图片居中靠上，文字在下方，绝不遮挡 */
+            .focus-card { 
+                left: 50%; /* 回到屏幕正中央 */
+                top: 38%;  /* 图片往上走 */
+                width: 200px; height: 355px; /* 9:16 比例缩小，给下方留空间 */
+            }
             .focus-text { 
-                top: auto; bottom: 20px; right: auto; left: 50%;
-                transform: translateX(-50%) translateY(20px); width: 90vw;
-                text-align: center; background: rgba(0,0,0,0.8); padding: 1rem; border-radius: 12px;
+                top: auto; bottom: 2%; right: auto; left: 50%;
+                transform: translateX(-50%) translateY(20px); 
+                width: 92vw; text-align: left; 
+                background: rgba(10,10,10,0.9); padding: 1.2rem; border-radius: 12px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+                max-height: 40vh; overflow-y: auto; /* 防止文字太长超出屏幕 */
             }
             .focus-text.active { transform: translateX(-50%) translateY(0); }
-            .focus-text p { font-size: 0.85rem; }
-            .close-btn { top: -30px; right: 10px; }
+            .focus-text h3 { font-size: 1.8rem; margin-bottom: 0.5rem; text-align: center; border-bottom: 1px solid rgba(212,175,55,0.2);}
+            .focus-text p { font-size: 0.85rem; line-height: 1.6; text-indent: 0; }
+            
+            /* 关闭按钮移到图片右上角 */
+            .close-btn { top: -40px; right: 0; font-size: 1rem; padding: 4px 12px; }
             .modal-content { width: 90%; padding: 2rem 1.5rem; }
         }
     </style>
@@ -416,16 +403,11 @@
         </div>
     </div>
 
-    <!-- 4. 特色美食 (全新水墨晕开 + 3D旋转竖屏呈现) -->
+    <!-- 4. 特色美食 -->
     <div class="page-container" id="page-food">
         <div class="global-bg"></div>
-        
-        <!-- 初始状态的水墨网格 -->
-        <div class="ink-grid" id="inkGrid">
-            <!-- 数据由JS动态生成 -->
-        </div>
+        <div class="ink-grid" id="inkGrid"></div>
 
-        <!-- 点击后飞出的 3D 图片与文字 -->
         <div class="focus-card" id="focusCard">
             <img src="" id="focusImg" alt="美食大图">
         </div>
@@ -437,7 +419,7 @@
         </div>
     </div>
 
-    <!-- 弹窗 (用于景点) -->
+    <!-- 弹窗 (景点) -->
     <div class="modal" id="globalModal">
         <div class="modal-content">
             <span class="modal-close" id="modalClose">&times;</span>
@@ -469,7 +451,6 @@
             document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
             nav.classList.add('active');
             
-            // 如果离开美食页面，重置美食状态
             if(target !== pageFood) {
                 closeFoodFocus();
             }
@@ -524,15 +505,12 @@
             { title: '龙门石窟', img: 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=800', desc: '龙门石窟是中国四大石窟之一，开凿于北魏。历经多个朝代连续大规模营造，南北长达一公里，现存窟龛2345个。卢舍那大佛更是震撼人心，站在石窟前，你能深刻感受到古代工匠的精湛技艺与虔诚信仰。', link: 'https://www.lmsk.cn/' },
             { title: '龙门石窟', img: 'https://images.unsplash.com/photo-1490750967868-88cb4ecb07a4?q=80&w=800', desc: '龙门石窟是中国四大石窟之一，开凿于北魏。历经多个朝代连续大规模营造，南北长达一公里，现存窟龛2345个。卢舍那大佛更是震撼人心，站在石窟前，你能深刻感受到古代工匠的精湛技艺与虔诚信仰。', link: 'https://www.lmsk.cn/' },
             { title: '龙门石窟', img: 'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?q=80&w=800', desc: '龙门石窟是中国四大石窟之一，开凿于北魏。历经多个朝代连续大规模营造，南北长达一公里，现存窟龛2345个。卢舍那大佛更是震撼人心，站在石窟前，你能深刻感受到古代工匠的精湛技艺与虔诚信仰。', link: 'https://www.lmsk.cn/' },
-            
             { title: '应天门', img: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=800', desc: '应天门是隋唐洛阳城宫城的正南门，被誉为“隋唐第一门”。武则天曾在此登基称帝。如今的应天门遗址博物馆夜景辉煌，完美重现了盛唐气象，3D灯光秀更是将这座古都的繁华展现得淋漓尽致。', link: '#' },
             { title: '应天门', img: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=800', desc: '应天门是隋唐洛阳城宫城的正南门，被誉为“隋唐第一门”。武则天曾在此登基称帝。如今的应天门遗址博物馆夜景辉煌，完美重现了盛唐气象，3D灯光秀更是将这座古都的繁华展现得淋漓尽致。', link: '#' },
             { title: '应天门', img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800', desc: '应天门是隋唐洛阳城宫城的正南门，被誉为“隋唐第一门”。武则天曾在此登基称帝。如今的应天门遗址博物馆夜景辉煌，完美重现了盛唐气象，3D灯光秀更是将这座古都的繁华展现得淋漓尽致。', link: '#' },
-
             { title: '老君山', img: 'https://images.unsplash.com/photo-1545622336-8f33e5b219b2?q=80&w=800', desc: '老君山原名景室山，位于洛阳栾川县。因道教始祖老子在此归隐修炼而得名，被誉为“天下无双圣境，世界第一仙山”。金顶道观群云雾缭绕，宛如仙境，尤其是冬季的雪景，更让人仿佛置身于天宫之中。', link: 'https://www.laojunshan.cn/' },
             { title: '老君山', img: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=800', desc: '老君山原名景室山，位于洛阳栾川县。因道教始祖老子在此归隐修炼而得名，被誉为“天下无双圣境，世界第一仙山”。金顶道观群云雾缭绕，宛如仙境，尤其是冬季的雪景，更让人仿佛置身于天宫之中。', link: 'https://www.laojunshan.cn/' },
             { title: '老君山', img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=800', desc: '老君山原名景室山，位于洛阳栾川县。因道教始祖老子在此归隐修炼而得名，被誉为“天下无双圣境，世界第一仙山”。金顶道观群云雾缭绕，宛如仙境，尤其是冬季的雪景，更让人仿佛置身于天宫之中。', link: 'https://www.laojunshan.cn/' },
-
             { title: '白马寺', img: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=800', desc: '白马寺是中国第一古刹，始建于东汉。是佛教传入中国后兴建的第一座官办寺院，被中国佛教界尊为“释源”和“祖庭”。红墙黛瓦，古木参天，这里不仅有中国传统的佛殿，还建有印度、泰国、缅甸等风格的佛殿。', link: '#' },
             { title: '白马寺', img: 'https://images.unsplash.com/photo-1528164344705-47542687000d?q=80&w=800', desc: '白马寺是中国第一古刹，始建于东汉。是佛教传入中国后兴建的第一座官办寺院，被中国佛教界尊为“释源”和“祖庭”。红墙黛瓦，古木参天，这里不仅有中国传统的佛殿，还建有印度、泰国、缅甸等风格的佛殿。', link: '#' },
             { title: '白马寺', img: 'https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=800', desc: '白马寺是中国第一古刹，始建于东汉。是佛教传入中国后兴建的第一座官办寺院，被中国佛教界尊为“释源”和“祖庭”。红墙黛瓦，古木参天，这里不仅有中国传统的佛殿，还建有印度、泰国、缅甸等风格的佛殿。', link: '#' }
@@ -610,17 +588,12 @@
 
         create3DGallery('spotDeck', spotData, 'btn-prev-spot', 'btn-next-spot');
 
-        // ================= 5. 特色美食 (水墨晕开 + 3D旋转竖屏) =================
+        // ================= 5. 特色美食 =================
         const foodData = [
-            // 洛阳水席 (2张)
             { title: '洛阳水席', img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800', desc: '洛阳水席是洛阳一带特有的传统名宴，属于豫菜系。它始于唐代，至今已有1000多年的历史，是中国迄今保留下来的历史最久远的名宴之一。<br><br>所谓“水席”，有两层含义：一是全部热菜皆有汤——汤汤水水；二是热菜吃完一道，撤后再上一道，像流水一样不断地更新。<br><br>全席共设24道菜，包括8个冷盘、4个大件、8个中件、4个压桌菜。其中，“牡丹燕菜”是水席中的头牌，以白萝卜为主料，配以海参、鱿鱼、鸡肉等，形似燕窝，汤鲜味美。' },
             { title: '洛阳水席', img: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=800', desc: '洛阳水席是洛阳一带特有的传统名宴，属于豫菜系。它始于唐代，至今已有1000多年的历史，是中国迄今保留下来的历史最久远的名宴之一。<br><br>所谓“水席”，有两层含义：一是全部热菜皆有汤——汤汤水水；二是热菜吃完一道，撤后再上一道，像流水一样不断地更新。<br><br>全席共设24道菜，包括8个冷盘、4个大件、8个中件、4个压桌菜。其中，“牡丹燕菜”是水席中的头牌，以白萝卜为主料，配以海参、鱿鱼、鸡肉等，形似燕窝，汤鲜味美。' },
-            
-            // 软化膏 (2张)
             { title: '软化膏', img: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=800', desc: '软化膏（也常写作软花糕）是洛阳地区非常著名的一道传统甜点，历史悠久，深受当地百姓喜爱。<br><br>这道甜点的主要原料包括柿饼、白糖、核桃仁、蜂蜜、猪油等。制作时，将柿饼去蒂切碎，与核桃仁等配料混合，加入白糖和蜂蜜熬制搅拌。<br><br>做好的软化膏色泽红润透亮，吃在嘴里口感极其软糯香甜，甜而不腻，并伴有核桃的酥脆和柿饼的自然果香。它不仅是洛阳人逢年过节餐桌上的常见佳肴，也是招待外地贵客的必备特色甜品。' },
             { title: '软化膏', img: 'https://images.unsplash.com/photo-1490750967868-88cb4ecb07a4?q=80&w=800', desc: '软化膏（也常写作软花糕）是洛阳地区非常著名的一道传统甜点，历史悠久，深受当地百姓喜爱。<br><br>这道甜点的主要原料包括柿饼、白糖、核桃仁、蜂蜜、猪油等。制作时，将柿饼去蒂切碎，与核桃仁等配料混合，加入白糖和蜂蜜熬制搅拌。<br><br>做好的软化膏色泽红润透亮，吃在嘴里口感极其软糯香甜，甜而不腻，并伴有核桃的酥脆和柿饼的自然果香。它不仅是洛阳人逢年过节餐桌上的常见佳肴，也是招待外地贵客的必备特色甜品。' },
-
-            // 牛肉汤 (2张)
             { title: '洛阳牛肉汤', img: 'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?q=80&w=800', desc: '洛阳人对汤的喜爱是刻在骨子里的，洛阳也被称为“汤城”。而在众多汤品中，牛肉汤无疑是洛阳人早晨最爱的“醒神汤”。<br><br>洛阳牛肉汤选用上等的牛骨和牛肉，配以多种秘制香料，经过长时间熬制，汤头醇厚鲜美，营养丰富。喝汤时，讲究“三美”：瘦肉、薄饼、原汤。<br><br>一碗热腾腾的牛肉汤端上来，撒上一把翠绿的葱花和香菜，再配上一勺红亮的辣椒油，泡上几块饼丝或锅盔，吃上一口，暖胃又暖心，瞬间唤醒了古都的清晨。' },
             { title: '洛阳牛肉汤', img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=800', desc: '洛阳人对汤的喜爱是刻在骨子里的，洛阳也被称为“汤城”。而在众多汤品中，牛肉汤无疑是洛阳人早晨最爱的“醒神汤”。<br><br>洛阳牛肉汤选用上等的牛骨和牛肉，配以多种秘制香料，经过长时间熬制，汤头醇厚鲜美，营养丰富。喝汤时，讲究“三美”：瘦肉、薄饼、原汤。<br><br>一碗热腾腾的牛肉汤端上来，撒上一把翠绿的葱花和香菜，再配上一勺红亮的辣椒油，泡上几块饼丝或锅盔，吃上一口，暖胃又暖心，瞬间唤醒了古都的清晨。' }
         ];
@@ -633,22 +606,16 @@
         const focusDesc = document.getElementById('focusDesc');
         const closeFoodBtn = document.getElementById('closeFoodBtn');
 
-        // 动态生成 6 张水墨图
         foodData.forEach((item, index) => {
             const div = document.createElement('div');
             div.className = 'ink-item';
             div.innerHTML = `<img src="${item.img}" alt="${item.title}">`;
             
             div.addEventListener('click', () => {
-                // 1. 让所有水墨图晕开（网格展开状态）
                 inkGrid.classList.add('expanded');
-                
-                // 2. 更新选中大图的内容
                 focusImg.src = item.img;
                 focusTitle.textContent = item.title;
                 focusDesc.innerHTML = item.desc;
-                
-                // 3. 触发 3D 旋转放大
                 setTimeout(() => {
                     focusCard.classList.add('active');
                     focusText.classList.add('active');
@@ -658,15 +625,12 @@
             inkGrid.appendChild(div);
         });
 
-        // 关闭美食放大展示
         function closeFoodFocus() {
             focusCard.classList.remove('active');
             focusText.classList.remove('active');
             inkGrid.classList.remove('expanded');
         }
         closeFoodBtn.addEventListener('click', closeFoodFocus);
-        
-        // 点击放大后的图片本身也可以返回
         focusCard.addEventListener('click', closeFoodFocus);
 
         // ================= 6. 通用弹窗 (景点) =================
