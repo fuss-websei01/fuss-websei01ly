@@ -38,10 +38,9 @@
         }
         .page-container.active { display: flex; }
 
-        /* 👇 修复后的淡淡的牡丹花背景，去掉了死黑遮罩，保留了淡淡的国风质感 👇 */
+        /* 全局淡淡的牡丹花背景 */
         .global-bg {
             position: absolute; top: 0; left: 0; width: 100vw; height: 100vh;
-            /* 换用了加载极快的图库，透明遮罩只有 0.5，牡丹花清晰可见 */
             background-image: linear-gradient(rgba(20, 20, 20, 0.55), rgba(20, 20, 20, 0.55)), url('https://images.pexels.com/photos/2439867/pexels-photo-2439867.jpeg?auto=compress&cs=tinysrgb&w=1920'); 
             background-size: cover; 
             background-position: center;
@@ -172,7 +171,7 @@
         .gallery-card.active-card img { filter: brightness(1); }
         .gallery-card:not(.active-card) img { filter: brightness(0.4); }
 
-        /* ================= 4. 特色美食 (精准左右排版) ================= */
+        /* ================= 4. 特色美食 ================= */
         #page-food {
             overflow: hidden; align-items: center; justify-content: center;
         }
@@ -205,8 +204,8 @@
 
         /* 电脑端：图片固定在左侧 */
         .focus-card {
-            position: absolute; top: 50%; left: 30%; /* 靠左 */
-            width: 300px; height: 533px; /* 9:16 竖屏比例 */
+            position: absolute; top: 50%; left: 30%;
+            width: 300px; height: 533px;
             transform: translate(-50%, -50%) rotateY(0deg) scale(0);
             opacity: 0; border-radius: 16px; overflow: hidden;
             box-shadow: 0 30px 80px rgba(0,0,0,0.9), 0 0 20px rgba(212,175,55,0.3);
@@ -275,7 +274,7 @@
         .official-link a { color: #a42d49; text-decoration: none; font-weight: bold; border-bottom: 1px dashed #a42d49; transition: all 0.3s; padding-bottom: 2px; }
         .official-link a:hover { color: #d4af37; border-bottom-color: #d4af37; }
 
-        /* ================= 响应式适配 (手机端彻底分开上下) ================= */
+        /* ================= 响应式适配 ================= */
         @media (max-width: 1024px) {
             .card-deck { width: 240px; height: 70vh; }
             .gallery-card { width: 210px; height: 60vh; margin-top: -30vh; margin-left: -105px; }
@@ -293,33 +292,49 @@
             .sub-sections { flex-direction: column; align-items: center; }
             .section-card { width: 90%; }
             
-            /* 手机端景点画廊 */
             .card-deck { width: 180px; height: 60vh; }
             .gallery-card { width: 160px; height: 50vh; margin-top: -25vh; margin-left: -80px; }
             
-            /* 手机端美食画廊初始列表 */
             .ink-grid { grid-template-columns: repeat(2, 1fr); height: 60vh; }
             
-            /* 【核心修复】手机端美食点击后：图片居中靠上，文字在下方，绝不遮挡 */
+            /* 👇 手机端：图片往上移动，从 32% 改为 26% 👇 */
             .focus-card { 
-                left: 50%; /* 回到屏幕正中央 */
-                top: 38%;  /* 图片往上走 */
-                width: 200px; height: 355px; /* 9:16 比例缩小，给下方留空间 */
+                left: 50%; 
+                top: 26%; /* 图片中心点上移，避免遮挡下方标题 */
+                width: 180px; 
+                height: 320px; 
             }
+            
+            /* 手机端：文字强制在下方 */
             .focus-text { 
-                top: auto; bottom: 2%; right: auto; left: 50%;
+                top: auto; 
+                bottom: 2%; 
+                right: auto; 
+                left: 50%;
                 transform: translateX(-50%) translateY(20px); 
-                width: 92vw; text-align: left; 
-                background: rgba(10,10,10,0.9); padding: 1.2rem; border-radius: 12px;
-                box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-                max-height: 40vh; overflow-y: auto; /* 防止文字太长超出屏幕 */
+                width: 92vw; 
+                text-align: left; 
+                background: rgba(10, 10, 10, 0.95); 
+                padding: 1.2rem; 
+                border-radius: 12px;
+                border: 1px solid rgba(212, 175, 55, 0.3);
+                max-height: 45vh; 
+                overflow-y: auto; 
             }
             .focus-text.active { transform: translateX(-50%) translateY(0); }
-            .focus-text h3 { font-size: 1.8rem; margin-bottom: 0.5rem; text-align: center; border-bottom: 1px solid rgba(212,175,55,0.2);}
-            .focus-text p { font-size: 0.85rem; line-height: 1.6; text-indent: 0; }
+            .focus-text h3 { 
+                font-size: 1.6rem; 
+                margin-bottom: 0.5rem; 
+                text-align: center; 
+            }
+            .focus-text p { 
+                font-size: 0.85rem; 
+                line-height: 1.6; 
+                text-indent: 0; 
+            }
+            /* 返回按钮位置微调 */
+            .close-btn { top: -35px; right: 0; font-size: 0.9rem; padding: 4px 12px; }
             
-            /* 关闭按钮移到图片右上角 */
-            .close-btn { top: -40px; right: 0; font-size: 1rem; padding: 4px 12px; }
             .modal-content { width: 90%; padding: 2rem 1.5rem; }
         }
     </style>
